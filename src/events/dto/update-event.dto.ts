@@ -1,0 +1,23 @@
+import { IsOptional, IsString, IsDateString } from 'class-validator';
+
+export class UpdateEventDto {
+    @IsOptional()
+    @IsString()
+    title?: string;
+    
+    @IsOptional()
+    @IsString()
+    description: string;
+
+    @IsOptional()
+    @IsString()
+    startDate?: string;
+
+    @IsOptional()
+    @IsString()
+    endDate?: string;
+
+    @IsOptional()
+    @IsString()
+    timezone: string;
+}
