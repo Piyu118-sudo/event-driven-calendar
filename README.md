@@ -1,98 +1,132 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+📅 Event-Driven Calendar Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A timezone-safe, event-driven calendar backend built with NestJS and MongoDB, designed to handle real-world calendar complexities like overlapping events and multi-timezone users.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+🚀 Features
 
-## Description
+🔐 JWT-based authentication
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+📆 Create, update, delete calendar events
 
-## Project setup
+🌍 Timezone-safe event handling (UTC storage)
 
-```bash
-$ npm install
-```
+🗓️ Day / Week / Month calendar views
 
-## Compile and run the project
+⚠️ Overlap detection to prevent conflicting events
 
-```bash
-# development
-$ npm run start
+🧩 Event-driven architecture (NestJS EventEmitter)
 
-# watch mode
-$ npm run start:dev
+⚡ Optimized MongoDB queries with indexes
 
-# production mode
-$ npm run start:prod
-```
+🧱 Scalable, production-ready structure
 
-## Run tests
+🛠️ Tech Stack
 
-```bash
-# unit tests
-$ npm run test
+Backend: NestJS (TypeScript)
 
-# e2e tests
-$ npm run test:e2e
+Database: MongoDB + Mongoose
 
-# test coverage
-$ npm run test:cov
-```
+Auth: JWT
 
-## Deployment
+Date Handling: Day.js (UTC + Timezone plugins)
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Architecture: Modular, event-driven design
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+🧠 Timezone Strategy (Important)
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+This project follows the industry-standard calendar rule:
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+✅ All dates are stored in UTC in the database
 
-## Resources
+✅ User timezone is stored separately
 
-Check out a few resources that may come in handy when working with NestJS:
+🔁 Conversion happens:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+On write: Local time → UTC
 
-## Support
+On read: UTC → User timezone
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+This avoids:
 
-## Stay in touch
+DST bugs
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Cross-timezone inconsistencies
 
-## License
+Incorrect day/week views
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+📂 Project Structure (Simplified)
+src/
+ ├── auth/
+ ├── events/
+ │    ├── dto/
+ │    ├── schemas/
+ │    ├── events.controller.ts
+ │    ├── events.service.ts
+ │    └── events.module.ts
+ ├── common/
+ │    └── config/dayjs.config.ts
+ └── app.module.ts
+
+⚙️ Installation & Setup
+1️⃣ Clone the repository
+git clone https://github.com/<your-username>/event-driven-calendar-backend.git
+cd event-driven-calendar-backend
+
+2️⃣ Install dependencies
+npm install
+
+3️⃣ Environment variables
+
+Create a .env file:
+
+PORT=3000
+MONGO_URI=mongodb://localhost:27017/calendar
+JWT_SECRET=your_secret_key
+
+4️⃣ Run the server
+npm run start:dev
+
+📡 API Endpoints (Core)
+Create Event
+POST /events
+
+Get Events
+GET /events/day?date=YYYY-MM-DD&timezone=Asia/Kolkata
+GET /events/week?date=YYYY-MM-DD&timezone=Asia/Kolkata
+GET /events/month?date=YYYY-MM-DD&timezone=Asia/Kolkata
+
+Update Event
+PATCH /events/:id
+
+Delete Event
+DELETE /events/:id
+
+
+(All routes are JWT-protected)
+
+⚠️ Overlap Handling
+
+The backend prevents overlapping events using this rule:
+
+existing.start < new.end AND existing.end > new.start
+
+
+This ensures:
+
+No double-booking
+
+Accurate calendar views
+
+📈 Status
+
+✅ Core backend complete
+🟡 Recurring events & reminders planned (future enhancements)
+
+👨‍💻 Author
+
+Built by Piyush Prasad
+Focused on correctness, scalability, and real-world backend design.
+
+📜 License
+
+MIT License
